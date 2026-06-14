@@ -1,0 +1,12 @@
+[Unit]
+Description=Send PBS boot heartbeat to Backup Coalescer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/backup-coalescer.env
+ExecStart=/usr/local/bin/backup-ping.sh pbs-boot success
+
+[Install]
+WantedBy=multi-user.target

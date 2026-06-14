@@ -1,0 +1,57 @@
+settings:
+  app_timezone: Australia/Melbourne
+  retention_days: "30"
+  alert_group_seconds: "600"
+  daily_summary_time: "18:00"
+  daily_summary_enabled: "1"
+  gotify_out_url: http://10.0.0.122:80
+  gotify_out_token: replace-with-gotify-app-token
+  gotify_poll_enabled: "1"
+  gotify_poll_url: http://10.0.0.122:80
+  gotify_poll_token: replace-with-gotify-client-token
+  gotify_poll_limit: "50"
+  api_token: replace-with-random-api-token
+jobs:
+  - slug: pve-debian-vzdump
+    name: Proxmox Debian host vzdump
+    group_name: Proxmox
+    enabled: 1
+    expected_time: "03:45"
+    timezone: Australia/Melbourne
+    grace_minutes: 45
+    depends_on:
+    title_regex: (?i)(proxmox-debian|proxmox[- ]debian|10\.0\.0\.97)
+    message_regex: (?i)Details\s*=+
+  - slug: pve-omv-vzdump
+    name: Proxmox OMV host vzdump
+    group_name: Proxmox
+    enabled: 1
+    expected_time: "03:45"
+    timezone: Australia/Melbourne
+    grace_minutes: 45
+    depends_on:
+    title_regex: (?i)(proxmoxOMV|proxmox[- ]omv|10\.0\.0\.98)
+    message_regex: (?i)Details\s*=+
+  - slug: pbs-boot
+    name: PBS wake and boot heartbeat
+    group_name: PBS
+    enabled: 1
+    expected_time: "03:10"
+    timezone: Australia/Melbourne
+    grace_minutes: 10
+  - slug: pbs-to-nas-rsync
+    name: PBS datastore rsync to NAS
+    group_name: Local copy
+    enabled: 1
+    expected_time: "04:00"
+    timezone: Australia/Melbourne
+    grace_minutes: 30
+    depends_on: pbs-receive
+  - slug: nas-to-remote-omv-rsync
+    name: NAS rsync to remote OMV
+    group_name: Offsite
+    enabled: 1
+    expected_time: "13:30"
+    timezone: Australia/Melbourne
+    grace_minutes: 90
+    depends_on: pbs-to-nas-rsync
