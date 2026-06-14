@@ -1,0 +1,14 @@
+services:
+  backup-coalescer:
+    build: .
+    container_name: backup-coalescer
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - backup-coalescer-data:/data
+
+volumes:
+  backup-coalescer-data:

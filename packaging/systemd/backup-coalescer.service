@@ -1,0 +1,15 @@
+[Unit]
+Description=Backup Coalescer web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/backup-coalescer
+EnvironmentFile=/etc/backup-coalescer.env
+ExecStart=/opt/backup-coalescer/.venv/bin/gunicorn --bind 0.0.0.0:8080 --workers 1 --threads 4 app.app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
